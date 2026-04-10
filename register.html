@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register new users on Chalkboard — Admin panel for creating teacher and student accounts">
+    <title>Register Users — Chalkboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <!-- Background Shapes -->
+    <div class="auth-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="auth-grid-lines"></div>
+    </div>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="auth-back-link" id="back-to-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <!-- Main Container -->
+    <div class="auth-container">
+        <!-- Left Panel — Branding -->
+        <div class="auth-panel-left">
+            <div class="auth-brand">
+                <div class="auth-brand-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h1>Chalkboard</h1>
+                <p class="auth-tagline">User Registration Portal</p>
+            </div>
+            <div class="auth-features-list">
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-user-plus"></i></div>
+                    <div>
+                        <strong>Admin Only</strong>
+                        <span>Only logged-in admins can register new users</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div>
+                        <strong>Register Teachers</strong>
+                        <span>Create accounts with Employee IDs</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div>
+                        <strong>Register Students</strong>
+                        <span>Create accounts with Roll Numbers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel — Registration Form -->
+        <div class="auth-panel-right">
+            <!-- Auth Gate — shown when not logged in or not admin -->
+            <div class="auth-card glass-card" id="auth-gate" style="display:none;">
+                <div class="auth-card-header">
+                    <div class="auth-gate-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h2>Admin Access Required</h2>
+                    <p class="auth-card-subtitle">You must be signed in as a Principal/Admin to register new users.</p>
+                </div>
+                <a href="login.html" class="btn-primary" id="btn-go-login">
+                    <i class="fas fa-sign-in-alt"></i> Sign In as Admin
+                </a>
+            </div>
+
+            <!-- Loading state -->
+            <div class="auth-card glass-card" id="auth-loading">
+                <div class="auth-card-header" style="text-align:center;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:32px; color:var(--primary-light); margin-bottom:16px;"></i>
+                    <h2>Verifying Access</h2>
+                    <p class="auth-card-subtitle">Checking your admin credentials...</p>
+                </div>
+            </div>
+
+            <!-- Registration Form — shown only when admin is logged in -->
+            <div class="auth-card glass-card" id="register-form-card" style="display:none;">
+                <div class="auth-card-header">
+                    <h2><i class="fas fa-user-plus" style="margin-right:10px; color:var(--accent);"></i>Register New User</h2>
+                    <p class="auth-card-subtitle">Create accounts for teachers and students</p>
+                    <div class="admin-badge" id="admin-badge">
+                        <i class="fas fa-user-tie"></i> <span id="admin-name">Admin</span>
+                        <button class="admin-badge-logout" onclick="doLogout()" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Role Toggle -->
+                <div class="register-role-toggle">
+                    <button class="register-toggle-btn active" data-register-role="teacher" id="btn-reg-teacher">
+                        <i class="fas fa-chalkboard-teacher"></i> Teacher
+                    </button>
+                    <button class="register-toggle-btn" data-register-role="student" id="btn-reg-student">
+                        <i class="fas fa-user-graduate"></i> Student
+                    </button>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="auth-form" id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="reg-name" placeholder="e.g. Dr. Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-id"><i class="fas fa-id-badge"></i> <span id="reg-id-label">Employee ID</span></label>
+                            <input type="text" id="reg-id" placeholder="e.g. T-1001">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="reg-password" placeholder="Min 6 characters">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+                            <input type="password" id="reg-confirm-password" placeholder="Re-enter password">
+                        </div>
+                    </div>
+                    <div class="form-group" id="reg-department-group">
+                        <label for="reg-department"><i class="fas fa-building"></i> Department</label>
+                        <input type="text" id="reg-department" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="form-group hidden" id="reg-class-group">
+                        <label for="reg-class"><i class="fas fa-users"></i> Class / Section</label>
+                        <input type="text" id="reg-class" placeholder="e.g. CS-3A">
+                    </div>
+                    <button class="btn-primary btn-accent" id="btn-register-user">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <div id="register-status" class="form-status hidden"></div>
+                </div>
+
+                <div class="auth-card-footer">
+                    <a href="app.html" class="auth-footer-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay hidden" id="success-overlay">
+        <div class="success-content">
+            <div class="success-checkmark"><i class="fas fa-check-circle"></i></div>
+            <h2 id="success-title">Success!</h2>
+            <p id="success-message">Account has been created.</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // ===== UTILITIES =====
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon"><i class="fas ${icons[type]}"></i></span>
+                <span>${escapeHtml(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function showSuccess(title, message) {
+            const overlay = document.getElementById('success-overlay');
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-message').textContent = message;
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.add('hidden'), 2200);
+        }
+
+        // ===== AUTH STATE — GATE ACCESS =====
+        let currentAdmin = null;
+
+        Auth.onAuthStateChanged(async (firebaseUser) => {
+            const loading = document.getElementById('auth-loading');
+            const gate = document.getElementById('auth-gate');
+            const form = document.getElementById('register-form-card');
+
+            if (firebaseUser) {
+                const profile = await Auth.getCurrentUserProfile();
+                if (profile && profile.role === 'admin') {
+                    currentAdmin = profile;
+                    document.getElementById('admin-name').textContent = profile.name;
+                    loading.style.display = 'none';
+                    gate.style.display = 'none';
+                    form.style.display = 'block';
+                } else {
+                    currentAdmin = null;
+                    loading.style.display = 'none';
+                    gate.style.display = 'block';
+                    form.style.display = 'none';
+                }
+            } else {
+                currentAdmin = null;
+                loading.style.display = 'none';
+                gate.style.display = 'block';
+                form.style.display = 'none';
+            }
+        });
+
+        async function doLogout() {
+            await Auth.logout();
+            showToast('Logged out', 'info');
+        }
+
+        // ===== ROLE TOGGLE =====
+        let registerRole = 'teacher';
+
+        document.querySelectorAll('.register-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.register-toggle-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                registerRole = btn.dataset.registerRole;
+
+                const idLabel = document.getElementById('reg-id-label');
+                const idInput = document.getElementById('reg-id');
+                const deptGroup = document.getElementById('reg-department-group');
+                const classGroup = document.getElementById('reg-class-group');
+
+                if (registerRole === 'teacher') {
+                    idLabel.textContent = 'Employee ID';
+                    idInput.placeholder = 'e.g. T-1001';
+                    deptGroup.classList.remove('hidden');
+                    classGroup.classList.add('hidden');
+                } else {
+                    idLabel.textContent = 'Roll Number';
+                    idInput.placeholder = 'e.g. 2023CS001';
+                    deptGroup.classList.add('hidden');
+                    classGroup.classList.remove('hidden');
+                }
+            });
+        });
+
+        // ===== REGISTRATION =====
+        document.getElementById('btn-register-user').addEventListener('click', async () => {
+            const name = document.getElementById('reg-name').value.trim();
+            const id = document.getElementById('reg-id').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const department = document.getElementById('reg-department').value.trim();
+            const classSection = document.getElementById('reg-class').value.trim();
+            const statusEl = document.getElementById('register-status');
+
+            if (!name) return showToast('Please enter the full name', 'error');
+            if (!id) return showToast('Please enter the ID', 'error');
+            if (!password || password.length < 6) return showToast('Password must be at least 6 characters', 'error');
+            if (password !== confirmPassword) return showToast('Passwords do not match', 'error');
+
+            const btn = document.getElementById('btn-register-user');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            statusEl.classList.add('hidden');
+
+            const profile = {
+                name,
+                role: registerRole,
+                department: registerRole === 'teacher' ? department : '',
+                classSection: registerRole === 'student' ? classSection : ''
+            };
+
+            const result = await Auth.registerUser(id, password, profile);
+
+            if (result.success) {
+                showSuccess('Account Created!', `${name} (${id}) has been registered as ${registerRole}`);
+                showToast(`${registerRole === 'teacher' ? 'Teacher' : 'Student'} "${name}" registered successfully!`, 'success');
+
+                document.getElementById('reg-name').value = '';
+                document.getElementById('reg-id').value = '';
+                document.getElementById('reg-password').value = '';
+                document.getElementById('reg-confirm-password').value = '';
+                document.getElementById('reg-department').value = '';
+                document.getElementById('reg-class').value = '';
+
+                statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Account created for <strong>${escapeHtml(name)}</strong> (${escapeHtml(id)})`;
+                statusEl.className = 'form-status form-status-success';
+                statusEl.classList.remove('hidden');
+            } else {
+                let errorMsg = result.error;
+                if (result.code === 'auth/email-already-in-use') {
+                    errorMsg = `An account with ID "${id}" already exists.`;
+                }
+                statusEl.innerHTML = `<i class="fas fa-times-circle"></i> ${escapeHtml(errorMsg)}`;
+                statusEl.className = 'form-status form-status-error';
+                statusEl.classList.remove('hidden');
+                showToast(errorMsg, 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+        });
+    </script>
+
+</body>
+</html>

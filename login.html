@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to Chalkboard — Smart Lecture Feedback & Complaint Management System">
+    <title>Sign In — Chalkboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <!-- Background Shapes -->
+    <div class="auth-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="auth-grid-lines"></div>
+    </div>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="auth-back-link" id="back-to-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <!-- Main Container -->
+    <div class="auth-container">
+        <!-- Left Panel — Branding -->
+        <div class="auth-panel-left">
+            <div class="auth-brand">
+                <div class="auth-brand-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h1>Chalkboard</h1>
+                <p class="auth-tagline">Smart Lecture Feedback System</p>
+            </div>
+            <div class="auth-features-list">
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-qrcode"></i></div>
+                    <div>
+                        <strong>QR-Based Feedback</strong>
+                        <span>Instant feedback via unique QR codes</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <strong>Real-Time Analytics</strong>
+                        <span>Live dashboards and performance reports</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    <div class="auth-feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <strong>Secure & Private</strong>
+                        <span>Firebase authentication & anonymous feedback</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel — Login Form -->
+        <div class="auth-panel-right">
+            <div class="auth-card glass-card">
+                <div class="auth-card-header">
+                    <h2><i class="fas fa-sign-in-alt" style="margin-right:10px; color:var(--primary-light);"></i>Welcome Back</h2>
+                    <p class="auth-card-subtitle">Sign in to your account to continue</p>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="auth-role-selector">
+                    <button class="auth-role-btn" data-role="admin" id="btn-role-admin">
+                        <div class="auth-role-icon"><i class="fas fa-user-tie"></i></div>
+                        <span>Principal</span>
+                        <small>Admin access</small>
+                    </button>
+                    <button class="auth-role-btn" data-role="teacher" id="btn-role-teacher">
+                        <div class="auth-role-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span>Teacher</span>
+                        <small>Employee ID</small>
+                    </button>
+                    <button class="auth-role-btn" data-role="student" id="btn-role-student">
+                        <div class="auth-role-icon"><i class="fas fa-user-graduate"></i></div>
+                        <span>Student</span>
+                        <small>Roll Number</small>
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form hidden" id="login-form">
+                    <div class="form-group" id="login-id-group">
+                        <label for="login-id"><i class="fas fa-id-badge"></i> <span id="login-id-label">ID / Code</span></label>
+                        <input type="text" id="login-id" placeholder="Enter your ID" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+                    </div>
+                    <button class="btn-primary" id="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <div id="login-error" class="form-error hidden"></div>
+                </div>
+
+                <div class="auth-card-footer">
+                    <p>Don't have an account? <span>Contact your institution's administrator for registration.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // ===== TOAST =====
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon"><i class="fas ${icons[type]}"></i></span>
+                <span>${escapeHtml(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ===== AUTO-REDIRECT IF ALREADY LOGGED IN =====
+        Auth.onAuthStateChanged(async (firebaseUser) => {
+            if (firebaseUser) {
+                const profile = await Auth.getCurrentUserProfile();
+                if (profile) {
+                    window.location.href = 'app.html';
+                    return;
+                }
+            }
+        });
+
+        // ===== ROLE SELECTION =====
+        let selectedRole = null;
+
+        document.querySelectorAll('.auth-role-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.auth-role-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedRole = btn.dataset.role;
+
+                const form = document.getElementById('login-form');
+                form.classList.remove('hidden');
+                document.getElementById('login-error').classList.add('hidden');
+
+                const labelEl = document.getElementById('login-id-label');
+                const inputEl = document.getElementById('login-id');
+
+                if (selectedRole === 'admin') {
+                    labelEl.textContent = 'Admin ID';
+                    inputEl.placeholder = 'e.g. admin';
+                } else if (selectedRole === 'teacher') {
+                    labelEl.textContent = 'Employee ID';
+                    inputEl.placeholder = 'e.g. T-1001';
+                } else {
+                    labelEl.textContent = 'Roll Number';
+                    inputEl.placeholder = 'e.g. 2023CS001';
+                }
+
+                inputEl.focus();
+            });
+        });
+
+        // ===== LOGIN =====
+        document.getElementById('btn-login').addEventListener('click', async () => {
+            const id = document.getElementById('login-id').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('login-error');
+
+            if (!selectedRole) return showToast('Please select a role', 'error');
+            if (!id) return showToast('Please enter your ID', 'error');
+            if (!password) return showToast('Please enter your password', 'error');
+
+            const loginBtn = document.getElementById('btn-login');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            errorEl.classList.add('hidden');
+
+            const result = await Auth.login(id, password);
+
+            if (result.success) {
+                if (result.user.role !== selectedRole) {
+                    await Auth.logout();
+                    errorEl.textContent = `This account is registered as "${result.user.role}", not "${selectedRole}". Please select the correct role.`;
+                    errorEl.classList.remove('hidden');
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                    return;
+                }
+
+                showToast(`Welcome, ${result.user.name}!`, 'success');
+                // Redirect to app after brief delay so toast is visible
+                setTimeout(() => {
+                    window.location.href = 'app.html';
+                }, 600);
+            } else {
+                errorEl.textContent = result.error;
+                errorEl.classList.remove('hidden');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            }
+        });
+
+        // Enter key triggers login
+        document.getElementById('login-password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('btn-login').click();
+        });
+        document.getElementById('login-id').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('login-password').focus();
+        });
+    </script>
+
+</body>
+</html>

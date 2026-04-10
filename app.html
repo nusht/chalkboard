@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chalkboard - Smart Lecture Feedback & Complaint Management System for Educational Institutions">
+    <title>Chalkboard — Lecture Feedback System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ======= LOADING SCREEN ======= -->
+    <div id="loading-screen" class="screen active">
+        <div class="login-container" style="text-align:center;">
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h1>Chalkboard</h1>
+                <p class="tagline"><i class="fas fa-spinner fa-spin"></i> Connecting...</p>
+            </div>
+        </div>
+        <div class="login-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <!-- ======= TEACHER DASHBOARD ======= -->
+    <div id="teacher-screen" class="screen">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-brand"><i class="fas fa-chalkboard-teacher"></i> Chalkboard</div>
+            </div>
+            <div class="nav-center">
+                <button class="nav-tab active" data-tab="schedule" id="tab-schedule">
+                    <i class="fas fa-calendar-plus"></i> Schedule
+                </button>
+                <button class="nav-tab" data-tab="my-lectures" id="tab-my-lectures">
+                    <i class="fas fa-book-open"></i> My Lectures
+                </button>
+                <button class="nav-tab" data-tab="qr-view" id="tab-qr-view">
+                    <i class="fas fa-qrcode"></i> QR Codes
+                </button>
+            </div>
+            <div class="nav-right">
+                <span class="user-badge" id="teacher-name-badge"><i class="fas fa-user"></i> Teacher</span>
+                <button class="btn-icon" onclick="openMyPasswordModal()" title="Change Password"><i class="fas fa-key"></i></button>
+                <button class="btn-icon" id="btn-logout-teacher" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <!-- Schedule Lecture Tab -->
+        <div class="tab-content active" id="content-schedule">
+            <div class="page-header">
+                <h2><i class="fas fa-calendar-plus"></i> Schedule a Lecture</h2>
+                <p>Create an offline lecture and generate a feedback QR code for students</p>
+            </div>
+            <div class="form-card glass-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="lecture-subject"><i class="fas fa-book"></i> Subject</label>
+                        <input type="text" id="lecture-subject" placeholder="e.g. Data Structures">
+                    </div>
+                    <div class="form-group">
+                        <label for="lecture-topic"><i class="fas fa-lightbulb"></i> Topic</label>
+                        <input type="text" id="lecture-topic" placeholder="e.g. Binary Trees">
+                    </div>
+                    <div class="form-group">
+                        <label for="lecture-class"><i class="fas fa-users"></i> Class / Section</label>
+                        <input type="text" id="lecture-class" placeholder="e.g. CS-3A">
+                    </div>
+                    <div class="form-group">
+                        <label for="lecture-date"><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="lecture-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="lecture-time"><i class="fas fa-clock"></i> Time</label>
+                        <input type="time" id="lecture-time">
+                    </div>
+                    <div class="form-group">
+                        <label for="lecture-room"><i class="fas fa-door-open"></i> Room</label>
+                        <input type="text" id="lecture-room" placeholder="e.g. Room 304">
+                    </div>
+                </div>
+                <button class="btn-primary btn-lg" id="btn-schedule-lecture">
+                    <i class="fas fa-plus-circle"></i> Schedule Lecture
+                </button>
+            </div>
+        </div>
+
+        <!-- My Lectures Tab -->
+        <div class="tab-content" id="content-my-lectures">
+            <div class="page-header">
+                <h2><i class="fas fa-book-open"></i> My Lectures</h2>
+                <p>View all your scheduled lectures and their feedback status</p>
+            </div>
+            <div class="lectures-grid" id="lectures-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- QR View Tab -->
+        <div class="tab-content" id="content-qr-view">
+            <div class="page-header">
+                <h2><i class="fas fa-qrcode"></i> Feedback QR Code</h2>
+                <p>Display this QR code to students after the lecture ends</p>
+            </div>
+            <div class="qr-display-area glass-card" id="qr-display-area">
+                <div class="qr-placeholder">
+                    <i class="fas fa-qrcode"></i>
+                    <p>Select a completed lecture to generate its QR code</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= STUDENT FEEDBACK SCREEN ======= -->
+    <div id="student-screen" class="screen">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-brand"><i class="fas fa-chalkboard-teacher"></i> Chalkboard</div>
+            </div>
+            <div class="nav-center">
+                <button class="nav-tab active" data-tab="scan-qr" id="tab-scan-qr">
+                    <i class="fas fa-qrcode"></i> Scan QR
+                </button>
+                <button class="nav-tab" data-tab="my-feedback" id="tab-my-feedback">
+                    <i class="fas fa-comments"></i> My Feedback
+                </button>
+            </div>
+            <div class="nav-right">
+                <span class="user-badge" id="student-name-badge"><i class="fas fa-user-graduate"></i> Student</span>
+                <button class="btn-icon" onclick="openMyPasswordModal()" title="Change Password"><i class="fas fa-key"></i></button>
+                <button class="btn-icon" id="btn-logout-student" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <!-- Scan / Enter QR Code Tab -->
+        <div class="tab-content active" id="content-scan-qr">
+            <div class="page-header">
+                <h2><i class="fas fa-qrcode"></i> Submit Feedback</h2>
+                <p>Enter the feedback code displayed by your teacher</p>
+            </div>
+            <div class="scan-area glass-card">
+                <div class="form-group">
+                    <label for="feedback-code"><i class="fas fa-key"></i> Feedback Code</label>
+                    <input type="text" id="feedback-code" placeholder="e.g. LEC-A3X7" class="input-lg" autocomplete="off">
+                </div>
+                <button class="btn-primary btn-lg" id="btn-load-feedback">
+                    <i class="fas fa-search"></i> Load Feedback Form
+                </button>
+            </div>
+
+            <!-- Feedback Form (hidden by default) -->
+            <div class="feedback-form-area glass-card hidden" id="feedback-form-area">
+                <div class="lecture-info-banner" id="feedback-lecture-info">
+                    <!-- Populated dynamically -->
+                </div>
+                <h3><i class="fas fa-star"></i> Rate Your Experience</h3>
+                <div class="rating-categories">
+                    <div class="rating-category">
+                        <label>Teaching Clarity</label>
+                        <div class="star-rating" data-category="clarity" id="rating-clarity">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <span class="rating-value" id="val-clarity">0/5</span>
+                    </div>
+                    <div class="rating-category">
+                        <label>Subject Knowledge</label>
+                        <div class="star-rating" data-category="knowledge" id="rating-knowledge">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <span class="rating-value" id="val-knowledge">0/5</span>
+                    </div>
+                    <div class="rating-category">
+                        <label>Engagement & Interaction</label>
+                        <div class="star-rating" data-category="engagement" id="rating-engagement">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <span class="rating-value" id="val-engagement">0/5</span>
+                    </div>
+                    <div class="rating-category">
+                        <label>Punctuality & Preparation</label>
+                        <div class="star-rating" data-category="punctuality" id="rating-punctuality">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <span class="rating-value" id="val-punctuality">0/5</span>
+                    </div>
+                    <div class="rating-category">
+                        <label>Overall Satisfaction</label>
+                        <div class="star-rating" data-category="overall" id="rating-overall">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <span class="rating-value" id="val-overall">0/5</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-type"><i class="fas fa-tag"></i> Feedback Type</label>
+                    <select id="feedback-type">
+                        <option value="feedback">General Feedback</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="suggestion">Suggestion</option>
+                        <option value="appreciation">Appreciation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-comment"><i class="fas fa-comment-dots"></i> Comments (Optional)</label>
+                    <textarea id="feedback-comment" rows="4" placeholder="Share your thoughts about the lecture..."></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="feedback-anonymous"> Submit Anonymously
+                    </label>
+                </div>
+                <button class="btn-primary btn-lg" id="btn-submit-feedback">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </div>
+        </div>
+
+        <!-- My Feedback History Tab -->
+        <div class="tab-content" id="content-my-feedback">
+            <div class="page-header">
+                <h2><i class="fas fa-comments"></i> My Feedback History</h2>
+                <p>View all the feedback you've submitted</p>
+            </div>
+            <div class="feedback-history" id="feedback-history-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= PRINCIPAL DASHBOARD ======= -->
+    <div id="admin-screen" class="screen">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-brand"><i class="fas fa-chalkboard-teacher"></i> Chalkboard</div>
+            </div>
+            <div class="nav-center">
+                <button class="nav-tab active" data-tab="overview" id="tab-overview">
+                    <i class="fas fa-chart-line"></i> Overview
+                </button>
+                <button class="nav-tab" data-tab="register-users" id="tab-register-users">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+                <button class="nav-tab" data-tab="manage-users" id="tab-manage-users">
+                    <i class="fas fa-users-cog"></i> Users
+                </button>
+                <button class="nav-tab" data-tab="complaints" id="tab-complaints">
+                    <i class="fas fa-exclamation-triangle"></i> Complaints
+                </button>
+                <button class="nav-tab" data-tab="all-feedback" id="tab-all-feedback">
+                    <i class="fas fa-comments"></i> Feedback
+                </button>
+                <button class="nav-tab" data-tab="teachers-report" id="tab-teachers-report">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </button>
+            </div>
+            <div class="nav-right">
+                <span class="user-badge" id="admin-name-badge"><i class="fas fa-user-tie"></i> Principal</span>
+                <button class="btn-icon" onclick="openMyPasswordModal()" title="Change Password"><i class="fas fa-key"></i></button>
+                <button class="btn-icon" id="btn-logout-admin" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="content-overview">
+            <div class="page-header">
+                <h2><i class="fas fa-chart-line"></i> Dashboard Overview</h2>
+                <p>Real-time insights into lecture feedback and complaints</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-total-lectures">
+                    <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Total Lectures</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-total-feedback">
+                    <div class="stat-icon feedback-icon"><i class="fas fa-comments"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Total Feedback</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-complaints">
+                    <div class="stat-icon complaint-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Complaints</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-avg-rating">
+                    <div class="stat-icon rating-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number">0.0</span>
+                        <span class="stat-label">Avg. Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <h3><i class="fas fa-bell"></i> Recent Complaints</h3>
+                    <div class="recent-list" id="recent-complaints-list">
+                        <div class="empty-state"><i class="fas fa-check-circle"></i> No complaints yet</div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h3><i class="fas fa-trophy"></i> Teacher Leaderboard</h3>
+                    <div class="leaderboard" id="teacher-leaderboard">
+                        <div class="empty-state"><i class="fas fa-medal"></i> No ratings yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Users Tab (NEW) -->
+        <div class="tab-content" id="content-register-users">
+            <div class="page-header">
+                <h2><i class="fas fa-user-plus"></i> Register New User</h2>
+                <p>Create accounts for teachers and students</p>
+            </div>
+            <div class="form-card glass-card">
+                <div class="register-role-selector">
+                    <button class="register-role-btn active" data-register-role="teacher" id="btn-reg-teacher">
+                        <i class="fas fa-chalkboard-teacher"></i> Register Teacher
+                    </button>
+                    <button class="register-role-btn" data-register-role="student" id="btn-reg-student">
+                        <i class="fas fa-user-graduate"></i> Register Student
+                    </button>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="reg-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="reg-name" placeholder="e.g. Dr. Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-id"><i class="fas fa-id-badge"></i> <span id="reg-id-label">Employee ID</span></label>
+                        <input type="text" id="reg-id" placeholder="e.g. T-1001">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="reg-password" placeholder="Min 6 characters">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="reg-confirm-password" placeholder="Re-enter password">
+                    </div>
+                    <div class="form-group" id="reg-department-group">
+                        <label for="reg-department"><i class="fas fa-building"></i> Department</label>
+                        <input type="text" id="reg-department" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="form-group hidden" id="reg-class-group">
+                        <label for="reg-class"><i class="fas fa-users"></i> Class / Section</label>
+                        <input type="text" id="reg-class" placeholder="e.g. CS-3A">
+                    </div>
+                </div>
+                <button class="btn-primary btn-lg" id="btn-register-user">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <div id="register-status" class="form-status hidden"></div>
+            </div>
+        </div>
+
+        <!-- Manage Users Tab (NEW) -->
+        <div class="tab-content" id="content-manage-users">
+            <div class="page-header">
+                <h2><i class="fas fa-users-cog"></i> Manage Users</h2>
+                <p>View and manage all registered teachers and students</p>
+            </div>
+            <div class="filter-bar glass-card">
+                <select id="user-filter-role">
+                    <option value="all">All Roles</option>
+                    <option value="teacher">Teachers</option>
+                    <option value="student">Students</option>
+                    <option value="admin">Admins</option>
+                </select>
+                <input type="text" id="user-search" placeholder="Search by name or ID...">
+            </div>
+            <div class="users-list" id="users-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Complaints Tab -->
+        <div class="tab-content" id="content-complaints">
+            <div class="page-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Complaint Management</h2>
+                <p>Review and manage student complaints — take action to improve</p>
+            </div>
+            <div class="filter-bar glass-card">
+                <select id="complaint-filter-status">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="reviewed">Reviewed</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+                <select id="complaint-filter-teacher">
+                    <option value="all">All Teachers</option>
+                </select>
+                <input type="text" id="complaint-search" placeholder="Search complaints...">
+            </div>
+            <div class="complaints-list" id="complaints-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- All Feedback Tab -->
+        <div class="tab-content" id="content-all-feedback">
+            <div class="page-header">
+                <h2><i class="fas fa-comments"></i> All Feedback</h2>
+                <p>Complete feedback from every lecture</p>
+            </div>
+            <div class="filter-bar glass-card">
+                <select id="feedback-filter-type">
+                    <option value="all">All Types</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="complaint">Complaint</option>
+                    <option value="suggestion">Suggestion</option>
+                    <option value="appreciation">Appreciation</option>
+                </select>
+                <select id="feedback-filter-teacher">
+                    <option value="all">All Teachers</option>
+                </select>
+            </div>
+            <div class="all-feedback-list" id="all-feedback-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Teachers Report Tab -->
+        <div class="tab-content" id="content-teachers-report">
+            <div class="page-header">
+                <h2><i class="fas fa-chart-bar"></i> Teacher Performance Reports</h2>
+                <p>Detailed performance metrics for each teacher</p>
+            </div>
+            <div class="teachers-report-grid" id="teachers-report-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= TOAST NOTIFICATION ======= -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ======= MODAL ======= -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal glass-card" id="modal">
+            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ======= SUCCESS ANIMATION OVERLAY ======= -->
+    <div class="success-overlay hidden" id="success-overlay">
+        <div class="success-content">
+            <div class="success-checkmark">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 id="success-title">Success!</h2>
+            <p id="success-message">Your feedback has been submitted.</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Firebase SDK (compat for CDN usage) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <!-- Firebase Config & DB Layer -->
+    <script src="firebase-config.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

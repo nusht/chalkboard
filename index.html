@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chalkboard — The smart lecture feedback & complaint management system for modern educational institutions. QR-based feedback, real-time analytics, and seamless role-based dashboards.">
+    <meta name="keywords" content="lecture feedback, student feedback, QR code feedback, education technology, complaint management, teacher performance">
+    <meta name="author" content="Chalkboard">
+    <title>Chalkboard — Smart Lecture Feedback System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+    <!-- ======= NAVBAR ======= -->
+    <nav class="landing-nav" id="landing-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <span>Chalkboard</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#roles" class="nav-link">Roles</a>
+                <a href="#stats" class="nav-link">Impact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="nav-cta" id="nav-cta-login">
+                    <i class="fas fa-sign-in-alt"></i> Launch App
+                </a>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======= HERO SECTION ======= -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid-lines"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    <span>Revolutionizing Lecture Feedback</span>
+                </div>
+                <h1 class="hero-title">
+                    Transform Every
+                    <span class="gradient-text">Lecture</span> into a
+                    <span class="gradient-text-alt">Learning Opportunity</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Empower students to share instant, anonymous feedback via QR codes. Give teachers actionable insights. Help principals make data-driven decisions — all in one beautiful platform.
+                </p>
+                <div class="hero-actions">
+                    <a href="login.html" class="btn-hero-primary" id="hero-cta-launch">
+                        <i class="fas fa-rocket"></i> Get Started Free
+                        <div class="btn-shine"></div>
+                    </a>
+                    <a href="#how-it-works" class="btn-hero-secondary" id="hero-cta-learn">
+                        <i class="fas fa-play-circle"></i> See How It Works
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar" style="background: linear-gradient(135deg, #6C5CE7, #a29bfe);">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="trust-avatar" style="background: linear-gradient(135deg, #00cec9, #81ecec);">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="trust-avatar" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <span>Built for <strong>Principals</strong>, <strong>Teachers</strong> & <strong>Students</strong></span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-mockup">
+                    <div class="mockup-window">
+                        <div class="mockup-titlebar">
+                            <div class="mockup-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="mockup-url">chalkboard.app</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-nav">
+                                <div class="mockup-brand"><i class="fas fa-chalkboard-teacher"></i> Chalkboard</div>
+                                <div class="mockup-tabs">
+                                    <span class="mockup-tab-active">Overview</span>
+                                    <span>Users</span>
+                                    <span>Feedback</span>
+                                </div>
+                            </div>
+                            <div class="mockup-stats">
+                                <div class="mockup-stat">
+                                    <div class="mockup-stat-icon" style="background: linear-gradient(135deg, #6C5CE7, #4834d4);">
+                                        <i class="fas fa-book-open"></i>
+                                    </div>
+                                    <div class="mockup-stat-info">
+                                        <span class="mockup-stat-num">248</span>
+                                        <span class="mockup-stat-label">Lectures</span>
+                                    </div>
+                                </div>
+                                <div class="mockup-stat">
+                                    <div class="mockup-stat-icon" style="background: linear-gradient(135deg, #00cec9, #00b894);">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <div class="mockup-stat-info">
+                                        <span class="mockup-stat-num">1,842</span>
+                                        <span class="mockup-stat-label">Feedback</span>
+                                    </div>
+                                </div>
+                                <div class="mockup-stat">
+                                    <div class="mockup-stat-icon" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="mockup-stat-info">
+                                        <span class="mockup-stat-num">4.6</span>
+                                        <span class="mockup-stat-label">Avg Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mockup-chart">
+                                <div class="chart-bar" style="height: 45%;"></div>
+                                <div class="chart-bar" style="height: 70%;"></div>
+                                <div class="chart-bar" style="height: 55%;"></div>
+                                <div class="chart-bar" style="height: 85%;"></div>
+                                <div class="chart-bar" style="height: 65%;"></div>
+                                <div class="chart-bar" style="height: 90%;"></div>
+                                <div class="chart-bar" style="height: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Elements -->
+                    <div class="floating-card floating-card-qr">
+                        <div class="floating-icon"><i class="fas fa-qrcode"></i></div>
+                        <span>Scan to Feedback</span>
+                    </div>
+                    <div class="floating-card floating-card-rating">
+                        <div class="floating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star half"></i>
+                        </div>
+                        <span>4.6 Average</span>
+                    </div>
+                    <div class="floating-card floating-card-alert">
+                        <div class="floating-icon alert-icon"><i class="fas fa-check-circle"></i></div>
+                        <span>Feedback Submitted!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint" id="hero-scroll-hint">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ======= FEATURES SECTION ======= -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-sparkles"></i> Features
+                </div>
+                <h2 class="section-title">Everything You Need for <span class="gradient-text">Better Feedback</span></h2>
+                <p class="section-subtitle">A comprehensive platform designed from the ground up for educational institutions</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" id="feature-qr">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #6C5CE7, #a29bfe);">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                    </div>
+                    <h3>QR-Based Feedback</h3>
+                    <p>Generate unique QR codes for each lecture. Students scan and submit feedback instantly — no accounts needed for quick access.</p>
+                </div>
+                <div class="feature-card" id="feature-anonymous">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #00cec9, #81ecec);">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                    </div>
+                    <h3>Anonymous Submissions</h3>
+                    <p>Students can submit feedback anonymously, encouraging honest and constructive criticism without fear of repercussions.</p>
+                </div>
+                <div class="feature-card" id="feature-realtime">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Firebase-powered real-time database delivers instant analytics. Watch feedback roll in as students submit their ratings.</p>
+                </div>
+                <div class="feature-card" id="feature-roles">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #e17055, #d63031);">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                    </div>
+                    <h3>Role-Based Access</h3>
+                    <p>Three distinct dashboards for Principals, Teachers, and Students — each tailored to their specific needs and workflows.</p>
+                </div>
+                <div class="feature-card" id="feature-complaints">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #74b9ff, #0984e3);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <h3>Complaint Tracking</h3>
+                    <p>Dedicated complaint management system with status tracking — pending, reviewed, and resolved. Never miss a concern.</p>
+                </div>
+                <div class="feature-card" id="feature-reports">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #00b894, #55efc4);">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <h3>Performance Reports</h3>
+                    <p>Comprehensive teacher performance reports with multi-dimensional ratings — clarity, knowledge, engagement, and punctuality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= HOW IT WORKS ======= -->
+    <section class="how-it-works-section" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-route"></i> Workflow
+                </div>
+                <h2 class="section-title">Simple as <span class="gradient-text-alt">1, 2, 3</span></h2>
+                <p class="section-subtitle">From lecture to insight in minutes — here's how Chalkboard works</p>
+            </div>
+            <div class="steps-timeline">
+                <div class="step-card" id="step-1">
+                    <div class="step-number">01</div>
+                    <div class="step-visual">
+                        <div class="step-icon-lg">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Schedule a Lecture</h3>
+                        <p>Teachers create a lecture entry with subject, topic, class, date, time, and room. A unique feedback code is generated automatically.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card" id="step-2">
+                    <div class="step-number">02</div>
+                    <div class="step-visual">
+                        <div class="step-icon-lg">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Share the QR Code</h3>
+                        <p>After the lecture, display the QR code or share the feedback code. Students scan it or enter it to access the feedback form.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card" id="step-3">
+                    <div class="step-number">03</div>
+                    <div class="step-visual">
+                        <div class="step-icon-lg">
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Students Rate & Review</h3>
+                        <p>Students rate the lecture across 5 categories — teaching clarity, subject knowledge, engagement, punctuality, and overall satisfaction.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card" id="step-4">
+                    <div class="step-number">04</div>
+                    <div class="step-visual">
+                        <div class="step-icon-lg">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Instant Insights</h3>
+                        <p>Principals get real-time dashboards with leaderboards, complaint tracking, and teacher performance reports — all updated instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= ROLES SECTION ======= -->
+    <section class="roles-section" id="roles">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-user-shield"></i> Dashboards
+                </div>
+                <h2 class="section-title">One Platform, <span class="gradient-text">Three Perspectives</span></h2>
+                <p class="section-subtitle">Each user gets a tailored experience designed for their daily workflow</p>
+            </div>
+            <div class="roles-grid">
+                <div class="role-card" id="role-principal">
+                    <div class="role-card-glow" style="background: linear-gradient(135deg, #6C5CE7, #a29bfe);"></div>
+                    <div class="role-card-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Principal</h3>
+                    <p class="role-card-subtitle">Administrative Command Center</p>
+                    <ul class="role-card-features">
+                        <li><i class="fas fa-check"></i> Dashboard with live overview</li>
+                        <li><i class="fas fa-check"></i> Register teachers & students</li>
+                        <li><i class="fas fa-check"></i> Manage all user accounts</li>
+                        <li><i class="fas fa-check"></i> Track & resolve complaints</li>
+                        <li><i class="fas fa-check"></i> View all feedback submissions</li>
+                        <li><i class="fas fa-check"></i> Teacher performance reports</li>
+                    </ul>
+                </div>
+                <div class="role-card role-card-featured" id="role-teacher">
+                    <div class="role-card-glow" style="background: linear-gradient(135deg, #00cec9, #81ecec);"></div>
+                    <div class="role-card-badge">Most Used</div>
+                    <div class="role-card-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Teacher</h3>
+                    <p class="role-card-subtitle">Lecture & Feedback Control</p>
+                    <ul class="role-card-features">
+                        <li><i class="fas fa-check"></i> Schedule new lectures</li>
+                        <li><i class="fas fa-check"></i> Generate QR codes per class</li>
+                        <li><i class="fas fa-check"></i> View lecture history</li>
+                        <li><i class="fas fa-check"></i> Track feedback per lecture</li>
+                        <li><i class="fas fa-check"></i> Monitor personal ratings</li>
+                        <li><i class="fas fa-check"></i> Secure password management</li>
+                    </ul>
+                </div>
+                <div class="role-card" id="role-student">
+                    <div class="role-card-glow" style="background: linear-gradient(135deg, #fdcb6e, #e17055);"></div>
+                    <div class="role-card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student</h3>
+                    <p class="role-card-subtitle">Voice & Feedback Portal</p>
+                    <ul class="role-card-features">
+                        <li><i class="fas fa-check"></i> Enter feedback codes</li>
+                        <li><i class="fas fa-check"></i> 5-star multi-category ratings</li>
+                        <li><i class="fas fa-check"></i> Submit anonymously</li>
+                        <li><i class="fas fa-check"></i> File complaints & suggestions</li>
+                        <li><i class="fas fa-check"></i> View submission history</li>
+                        <li><i class="fas fa-check"></i> Quick & intuitive forms</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= STATS / IMPACT SECTION ======= -->
+    <section class="stats-section" id="stats">
+        <div class="section-container">
+            <div class="stats-grid-landing">
+                <div class="stat-item" id="stat-item-1">
+                    <div class="stat-item-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span class="stat-item-number" data-target="500">0</span>
+                    <span class="stat-item-suffix">+</span>
+                    <span class="stat-item-label">Students Empowered</span>
+                </div>
+                <div class="stat-item" id="stat-item-2">
+                    <div class="stat-item-icon"><i class="fas fa-book-open"></i></div>
+                    <span class="stat-item-number" data-target="1200">0</span>
+                    <span class="stat-item-suffix">+</span>
+                    <span class="stat-item-label">Lectures Tracked</span>
+                </div>
+                <div class="stat-item" id="stat-item-3">
+                    <div class="stat-item-icon"><i class="fas fa-comments"></i></div>
+                    <span class="stat-item-number" data-target="5000">0</span>
+                    <span class="stat-item-suffix">+</span>
+                    <span class="stat-item-label">Feedback Entries</span>
+                </div>
+                <div class="stat-item" id="stat-item-4">
+                    <div class="stat-item-icon"><i class="fas fa-clock"></i></div>
+                    <span class="stat-item-number" data-target="30">0</span>
+                    <span class="stat-item-suffix">s</span>
+                    <span class="stat-item-label">Average Submit Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= TECH & SECURITY SECTION ======= -->
+    <section class="tech-section" id="tech">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-shield-alt"></i> Technology
+                </div>
+                <h2 class="section-title">Built on <span class="gradient-text">Modern Stack</span></h2>
+                <p class="section-subtitle">Enterprise-grade security and performance you can trust</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card" id="tech-firebase">
+                    <i class="fas fa-fire"></i>
+                    <h4>Firebase Realtime DB</h4>
+                    <p>Sub-second data sync across all users</p>
+                </div>
+                <div class="tech-card" id="tech-auth">
+                    <i class="fas fa-lock"></i>
+                    <h4>Firebase Auth</h4>
+                    <p>Secure email-based authentication</p>
+                </div>
+                <div class="tech-card" id="tech-vercel">
+                    <i class="fas fa-cloud"></i>
+                    <h4>Vercel Edge</h4>
+                    <p>Global CDN for blazing-fast load times</p>
+                </div>
+                <div class="tech-card" id="tech-responsive">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Fully Responsive</h4>
+                    <p>Perfect experience on any device</p>
+                </div>
+                <div class="tech-card" id="tech-pwa">
+                    <i class="fas fa-palette"></i>
+                    <h4>Modern UI</h4>
+                    <p>Glassmorphism design with dark mode</p>
+                </div>
+                <div class="tech-card" id="tech-qr">
+                    <i class="fas fa-qrcode"></i>
+                    <h4>QR Generation</h4>
+                    <p>Auto-generated unique codes per lecture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FINAL CTA ======= -->
+    <section class="cta-section" id="cta">
+        <div class="cta-bg">
+            <div class="cta-orb cta-orb-1"></div>
+            <div class="cta-orb cta-orb-2"></div>
+        </div>
+        <div class="section-container">
+            <div class="cta-content">
+                <h2>Ready to transform your institution's <span class="gradient-text">feedback culture</span>?</h2>
+                <p>Join the movement towards transparent, data-driven education. Start collecting meaningful feedback today.</p>
+                <div class="cta-actions">
+                    <a href="index.html" class="btn-hero-primary" id="cta-launch-app">
+                        <i class="fas fa-rocket"></i> Launch Chalkboard
+                        <div class="btn-shine"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="landing-footer" id="landing-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <span>Chalkboard</span>
+                    </div>
+                    <p>Smart Lecture Feedback & Complaint Management System for modern educational institutions.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Platform</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#roles">Dashboards</a>
+                    <a href="#tech">Technology</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Roles</h4>
+                    <a href="#role-principal">Principal</a>
+                    <a href="#role-teacher">Teacher</a>
+                    <a href="#role-student">Student</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Get Started</h4>
+                    <a href="index.html">Launch App</a>
+                    <a href="index.html">Sign In</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chalkboard. Crafted with <i class="fas fa-heart" style="color: var(--danger);"></i> for Education.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // LANDING PAGE INTERACTIONS
+        // ==========================================
+
+        // -- Navbar scroll effect --
+        const nav = document.getElementById('landing-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // -- Mobile hamburger --
+        const hamburger = document.getElementById('nav-hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // -- Smooth scroll --
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // -- Scroll reveal animations --
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step-card, .role-card, .tech-card, .stat-item').forEach(el => {
+            el.classList.add('reveal-on-scroll');
+            revealObserver.observe(el);
+        });
+
+        // -- Counter animation --
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-item-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                counter.textContent = target.toLocaleString();
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current).toLocaleString();
+                            }
+                        }, 16);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const statsGrid = document.querySelector('.stats-grid-landing');
+        if (statsGrid) counterObserver.observe(statsGrid);
+
+        // -- Scroll hint fade --
+        const scrollHint = document.getElementById('hero-scroll-hint');
+        window.addEventListener('scroll', () => {
+            if (scrollHint && window.scrollY > 200) {
+                scrollHint.style.opacity = '0';
+                scrollHint.style.pointerEvents = 'none';
+            } else if (scrollHint) {
+                scrollHint.style.opacity = '1';
+                scrollHint.style.pointerEvents = 'auto';
+            }
+        });
+    </script>
+
+</body>
+</html>
