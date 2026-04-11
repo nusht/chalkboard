@@ -151,8 +151,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 📧 Contact & Support
 
 For questions, suggestions, or support:
-- Email: support@chalkboard.app
-- Website: [chalkboard.app](https://cb.snushrma.cf)
+- Email: support@snushrma.cf
+- Website: [chalkboard.snushrma.cf](https://cb.snushrma.cf)
 - GitHub Issues: [Report a bug](https://github.com/nusht/chalkboard/issues)
 
 ---
